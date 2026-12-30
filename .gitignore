@@ -1,1 +1,16 @@
-Nothing should be ignored in this case, as the changes only include source code files (.js) and a markdown file (.md), which are not build artifacts, dependencies, or temporary files.
+# Зависимости
+node_modules/
+
+# Артефакты сборки
+dist/
+
+# Логи
+*.log
+npm-debug.log*
+
+# Системные файлы
+.DS_Store
+
+# Редакторы
+.idea/
+.vscode/

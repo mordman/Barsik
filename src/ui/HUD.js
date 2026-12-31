@@ -3,6 +3,8 @@ import { moodEmoji } from '../systems/mood.js';
 import { clockLabel } from '../world/DayCycle.js';
 import { IN, W, H } from '../core/constants.js';
 import { HOUSES, ROADS } from '../config/map.js';
+import { roomAt } from '../config/map.js';
+import { ROOM_LABELS } from '../config/neighborhood.js';
 
 export class HUD {
   constructor(state, bus, map) {
@@ -51,6 +53,18 @@ export class HUD {
       bus.emit('ui:toggleSound');
     };
 
+    // статичная база миникарты (рисуется один раз)
+    this.miniBase = document.createElement('canvas');
+    this.miniBase.width = W * 6; this.miniBase.height = H * 6;
+    const mb = this.miniBase.getContext('2d');
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const key = `${x},${y}`;
+      mb.fillStyle = !this.map.walkable(x, y) ? '#463d36' : ROADS.has(key) ? '#b6a47e' : '#50734d';
+      mb.fillRect(x * 6, y * 6, 6, 6);
+    }
+    mb.strokeStyle = '#d6bd82'; mb.lineWidth = 1;
+    for (const h of HOUSES) mb.strokeRect(h.x * 6 + .5, h.y * 6 + .5, h.w * 6 - 1, h.h * 6 - 1);
+
     this.nameEl  = panel.querySelector('#catName');
     this.moodEl  = panel.querySelector('#mood');
     this.clockEl = right.querySelector('#clockChip');
@@ -61,15 +75,14 @@ export class HUD {
   drawMinimap() {
     const g = this.miniCtx, scale = 6;
     g.clearRect(0, 0, W * scale, H * scale);
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const key = `${x},${y}`;
-      g.fillStyle = !this.map.walkable(x, y) ? '#463d36' : ROADS.has(key) ? '#b6a47e' : '#50734d';
-      g.fillRect(x * scale, y * scale, scale, scale);
-    }
-    g.strokeStyle = '#d6bd82'; g.lineWidth = 1;
-    for (const h of HOUSES) g.strokeRect(h.x * scale + .5, h.y * scale + .5, h.w * scale - 1, h.h * scale - 1);
+    g.drawImage(this.miniBase, 0, 0);
     const c = this.state.cat;
     g.fillStyle = '#ff7658'; g.beginPath(); g.arc(c.x * scale, c.y * scale, 3, 0, Math.PI * 2); g.fill();
+    // ИИ-коты
+    for (const n of this.state.npcs) {
+      g.fillStyle = 'rgba(244,234,215,.8)';
+      g.fillRect(n.x * scale - 1.5, n.y * scale - 1.5, 3, 3);
+    }
   }
 
   sync(now) {
@@ -85,8 +98,11 @@ export class HUD {
     this.clockEl.textContent = clockLabel(s.time.minutes);
     this.bflyEl.textContent = `🦋 ${s.stats.catches}`;
     const c = s.cat;
-    const inside = c.x >= IN.x0 && c.x <= IN.x1 + 1 && c.y >= IN.y0 && c.y <= IN.y1 + 1;
-    this.locEl.textContent = inside ? '🏠 дома' : '🌳 в саду';
+    let loc = '🌳 в саду';
+    const room = roomAt(Math.floor(c.x), Math.floor(c.y));
+    if (room) loc = `${room.house === 'hero' ? '🏠' : '🏘️'} ${ROOM_LABELS[room.type] || 'в гостях'}`;
+    else if (ROADS.has(`${Math.floor(c.x)},${Math.floor(c.y)}`)) loc = '🛣️ на улице';
+    this.locEl.textContent = loc;
     this.drawMinimap();
   }
 }

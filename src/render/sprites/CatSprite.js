@@ -1,8 +1,13 @@
 import { iell, rr } from '../helpers.js';
 
 export const PAL = {
-  orange: { main: '#f09d4c', dark: '#c9752f', cream: '#ffe8c8', pink: '#ff9db0', eye: '#4f9e56' },
-  gray:   { main: '#9aa3ad', dark: '#6f7a86', cream: '#e6e9ee', pink: '#e78f9e', eye: '#c99a2f' },
+  orange:  { main: '#f09d4c', dark: '#c9752f', cream: '#ffe8c8', pink: '#ff9db0', eye: '#4f9e56' },
+  gray:    { main: '#9aa3ad', dark: '#6f7a86', cream: '#e6e9ee', pink: '#e78f9e', eye: '#c99a2f' },
+  black:   { main: '#4a4f57', dark: '#33373d', cream: '#8a8f96', pink: '#d98a99', eye: '#e8b45e' },
+  white:   { main: '#f4f2ee', dark: '#cfc9c2', cream: '#ffffff', pink: '#f0a3ae', eye: '#7fc98a' },
+  ginger:  { main: '#e2823f', dark: '#b56426', cream: '#ffe3c2', pink: '#f29aa6', eye: '#5f9e4f' },
+  brown:   { main: '#a5714f', dark: '#7d5033', cream: '#e8d2b8', pink: '#e7989e', eye: '#c9a2e8' },
+  siamese: { main: '#d9c3a0', dark: '#8a6b4a', cream: '#f4e8d4', pink: '#e78f9e', eye: '#5f8fd9' },
 };
 
 // состояние → параметры отрисовки

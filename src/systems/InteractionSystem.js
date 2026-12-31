@@ -25,6 +25,15 @@ export class InteractionSystem {
       const d = Math.hypot(c.x - it.x, c.y - it.y);
       if (d < it.r && d < bd) { bd = d; best = it; }
     }
+    // ИИ-коты — тоже «интеракты» (пообщаться)
+    for (const n of this.state.npcs) {
+      const d = Math.hypot(c.x - n.x, c.y - n.y);
+      if (d < 1.5 && d < bd) {
+        bd = d;
+        best = { key: 'npc:' + n.id, id: 'chat', x: n.x, y: n.y, npc: n,
+                 icon: '💬', label: `Пообщаться с ${n.name}` };
+      }
+    }
     this.nearest = c.action ? null : best;        // во время дела подсказку прячем
     this.state.interact = this.nearest ? this.nearest.key : null;
   }

@@ -7,28 +7,30 @@ export function drawLights(g, state, nl) {
   g.save();
   g.globalCompositeOperation = 'lighter';
 
-  // тёплый свет из окна
-  const win = iso(7, 3);
-  let gr = g.createRadialGradient(win.x, win.y - 36, 4, win.x, win.y - 36, 70);
-  gr.addColorStop(0, `rgba(255,190,110,${.3 * nl})`); gr.addColorStop(1, 'rgba(255,190,110,0)');
-  g.fillStyle = gr; g.fillRect(win.x - 80, win.y - 110, 160, 150);
+  // тёплый свет из окон виллы (кухня и спальня)
+  for (const [wx, wy] of [[7, 3], [20, 3.5]]) {
+    const win = iso(wx, wy);
+    const gr = g.createRadialGradient(win.x, win.y - 46, 4, win.x, win.y - 46, 80);
+    gr.addColorStop(0, `rgba(255,190,110,${.3 * nl})`); gr.addColorStop(1, 'rgba(255,190,110,0)');
+    g.fillStyle = gr; g.fillRect(win.x - 90, win.y - 120, 180, 160);
+  }
 
-  // лампа
-  const lp = iso(10.5, 5.5);
-  gr = g.createRadialGradient(lp.x, lp.y - 46, 4, lp.x, lp.y - 46, 66);
+  // лампа в гостиной
+  const lp = iso(16.5, 9.5);
+  let gr = g.createRadialGradient(lp.x, lp.y - 58, 4, lp.x, lp.y - 58, 76);
   gr.addColorStop(0, `rgba(255,205,120,${.4 * nl})`); gr.addColorStop(1, 'rgba(255,205,120,0)');
-  g.fillStyle = gr; g.fillRect(lp.x - 70, lp.y - 115, 140, 140);
+  g.fillStyle = gr; g.fillRect(lp.x - 80, lp.y - 130, 160, 150);
 
-  // общий тёплый свет дома
-  const hc = iso(7.5, 5.5);
-  gr = g.createRadialGradient(hc.x, hc.y, 10, hc.x, hc.y, 190);
+  // общий тёплый свет виллы
+  const hc = iso(14, 10);
+  gr = g.createRadialGradient(hc.x, hc.y, 10, hc.x, hc.y, 240);
   gr.addColorStop(0, `rgba(255,170,90,${.13 * nl})`); gr.addColorStop(1, 'rgba(255,170,90,0)');
-  g.fillStyle = gr; g.fillRect(hc.x - 200, hc.y - 200, 400, 400);
+  g.fillStyle = gr; g.fillRect(hc.x - 250, hc.y - 250, 500, 500);
 
-  // светлячки в саду
+  // светлячки в парке перед виллой
   if (nl > 0.35) {
-    for (let i = 0; i < 9; i++) {
-      const fx = 2 + hsh(i, 11) * 14, fy = 2 + hsh(11, i) * 10;
+    for (let i = 0; i < 12; i++) {
+      const fx = 28 + hsh(i, 11) * 28, fy = 2 + hsh(11, i) * 16;
       const px = Math.sin(t * .5 + i * 2.4) * .8, py = Math.cos(t * .4 + i * 1.7) * .6;
       const s = iso(fx + px, fy + py);
       const tw = (Math.sin(t * 3 + i * 2) + 1) / 2;

@@ -34,6 +34,13 @@ export class CatBrain {
       else this.goTo(it);
       return;
     }
+    // клик по ИИ-коту из соседнего дома
+    for (const n of this.state.npcs) {
+      if (Math.hypot(e.wx - n.x, e.wy - n.y) >= .85) continue;
+      if (Math.hypot(c.x - n.x, c.y - n.y) < 1.8) this.actions.start('chat', { x: n.x, y: n.y, npc: n });
+      else this.walkTo(Math.floor(n.x), Math.floor(n.y), { npc: n });
+      return;
+    }
     const tx = Math.floor(e.wx), ty = Math.floor(e.wy);
     if (!this.map.walkable(tx, ty)) { this.say('Мяу? Туда нельзя 🙀', 1.4); return; }
     this.walkTo(tx, ty, null);
@@ -49,7 +56,7 @@ export class CatBrain {
 
   goTo(it) {
     if (it.key === 'bird') {                 // к птичке — вдоль забора
-      this.walkTo(Math.floor(it.x), 11, it.key);
+      this.walkTo(Math.floor(it.x), Math.floor(it.y) - 1, it.key);
       return;
     }
     const list = APPROACH[it.key];
@@ -75,6 +82,12 @@ export class CatBrain {
   onArrived() {
     const c = this.state.cat;
     if (!c.pending) return;
+    if (typeof c.pending === 'object' && c.pending.npc) {      // шли к ИИ-коту
+      const n = c.pending.npc;
+      c.pending = null;
+      if (Math.hypot(c.x - n.x, c.y - n.y) < 2.2) this.actions.start('chat', { x: n.x, y: n.y, npc: n });
+      return;
+    }
     const it = INTERACTS.find(i => i.key === c.pending);
     c.pending = null;
     if (it && Math.hypot(c.x - it.x, c.y - it.y) < it.r + .6) this.actions.start(it.id, it);

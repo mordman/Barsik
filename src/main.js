@@ -29,7 +29,7 @@ const bus   = new EventBus();
 const state = createState();
 state.meta.started = false;                  // ждём стартовый экран
 const map   = new MapModel();
-map.addBlocked(13, 8);
+map.addBlocked(14, 12);   // Барсик сидит в гостиной
 buildApproach(map);
 
 const canvas = document.getElementById('game');
@@ -40,7 +40,7 @@ const audio     = new AudioManager(bus);
 const cat       = new Cat(state, map, bus);
 const actions   = new ActionsSystem(state, bus);
 const brain     = new CatBrain(state, cat, map, bus, camera, actions);
-const npc       = new NpcCat(state, bus);
+const npc       = new NpcCat(state, bus, map);
 const flies     = new Butterflies(state, bus);
 const bird      = new Bird(state, bus);
 const particles = new Particles(state, bus);
@@ -105,4 +105,4 @@ new GameLoop({
 }).start();
 
 window.__cat = { bus, state, map, cat, brain };
-console.log('[Котодом] М6: полная жизнь 🎉');
+console.log('[Котодом] М8: город-вилла 🏙️ — человеческие пропорции, фонари, парк');

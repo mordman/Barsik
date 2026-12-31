@@ -3,12 +3,12 @@ import { FLOWERS } from './map.js';
 export const INTERACTS = [
   { key:'food',   id:'food',   x:5.5,  y:3.5, r:1.15, icon:'🍗', label:'Поесть' },
   { key:'water',  id:'water',  x:6.5,  y:3.5, r:1.0,  icon:'💧', label:'Попить' },
-  { key:'bed',    id:'bed',    x:10.5, y:3.5, r:1.35, icon:'🛏️', label:'Спать' },
-  { key:'litter', id:'litter', x:10.5, y:8.5, r:1.2,  icon:'🚽', label:'Сходить в лоток' },
-  { key:'sofa',   id:'sofa',   x:9,    y:3.9, r:1.4,  icon:'🛋️', label:'Полежать на диване' },
-  { key:'yarn',   id:'yarn',   x:7.5,  y:6.5, r:1.1,  icon:'🧶', label:'Играть с клубком' },
-  { key:'scratch',id:'scratch',x:4.5,  y:4.5, r:1.15, icon:'🐾', label:'Точить когти' },
-  { key:'social', id:'social', x:13.5, y:8.5, r:1.65, icon:'💬', label:'Пообщаться с Барсиком' },
+  { key:'bed',    id:'bed',    x:20,   y:3.55, r:1.35, icon:'🛏️', label:'Спать' },
+  { key:'litter', id:'litter', x:10.5, y:11.5, r:1.2,  icon:'🚽', label:'Сходить в лоток' },
+  { key:'sofa',   id:'sofa',   x:14.2, y:17.4, r:1.4,  icon:'🛋️', label:'Полежать на диване' },
+  { key:'yarn',   id:'yarn',   x:21.5, y:16.5, r:1.1,  icon:'🧶', label:'Играть с клубком' },
+  { key:'scratch',id:'scratch',x:18.5, y:17.5, r:1.15, icon:'🐾', label:'Точить когти' },
+  { key:'social', id:'social', x:14.5, y:12.5, r:1.65, icon:'💬', label:'Пообщаться с Барсиком' },
   ...FLOWERS.map((f, i) => ({
     key: 'sniff' + i, id: 'sniff', fi: i, x: f.x, y: f.y, r: .95, icon: '🌸', label: 'Понюхать цветок',
   })),
@@ -30,7 +30,7 @@ export function buildApproach(map) {
 }
 
 export const BIRD_INTERACT = {
-  key: 'bird', id: 'stalk', x: 12, y: 12.6, r: 2.7,
+  key: 'bird', id: 'stalk', x: 29, y: 16.5, r: 2.7,
   icon: '🐦', label: 'Подкрасться к птичке',
   when: s => s.bird.flying <= 0,
 };

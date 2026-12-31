@@ -19,15 +19,16 @@ function drawFencePost(g, x, y) {
   }
 }
 
-export function collectFenceDrawables(g) {
+export function collectFenceDrawables(g, vis) {
   const D = [];
+  const inVis = (x, y) => x >= vis.x0 - 1 && x <= vis.x1 + 1 && y >= vis.y0 - 1 && y <= vis.y1 + 1;
   for (let x = 0; x < W; x++) {
-    D.push({ d: x + .45, f: () => drawFencePost(g, x, 0) });
-    D.push({ d: x + 13.45, f: () => drawFencePost(g, x, H - 1) });
+    if (inVis(x, 0)) D.push({ d: x + .45, f: () => drawFencePost(g, x, 0) });
+    if (inVis(x, H - 1)) D.push({ d: x + 13.45, f: () => drawFencePost(g, x, H - 1) });
   }
   for (let y = 1; y < H - 1; y++) {
-    D.push({ d: y + .45, f: () => drawFencePost(g, 0, y) });
-    D.push({ d: W - 1 + y + .45, f: () => drawFencePost(g, W - 1, y) });
+    if (inVis(0, y)) D.push({ d: y + .45, f: () => drawFencePost(g, 0, y) });
+    if (inVis(W - 1, y)) D.push({ d: W - 1 + y + .45, f: () => drawFencePost(g, W - 1, y) });
   }
   return D;
 }

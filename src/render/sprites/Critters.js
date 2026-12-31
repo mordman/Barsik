@@ -20,7 +20,7 @@ export function drawButterfly(g, b, t) {
 
 export function drawBird(g, state, t) {
   const b = state.bird;
-  const s = iso(b.x, 13.2);
+  const s = iso(b.x, b.y + .55);
   if (b.flying > 0) {
     const fy = b.flying;
     g.save(); g.globalAlpha = Math.max(0, 1 - fy / 1.6);

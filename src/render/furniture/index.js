@@ -31,43 +31,39 @@ function bowlWater(g, s, state) {
 }
 function bed(g, s) {
   const p = iso(s.x, s.y);
-  g.fillStyle = 'rgba(0,0,0,.22)'; iell(g, p.x, p.y + 1, 22, 9);
-  g.fillStyle = '#a84a3e'; iell(g, p.x, p.y - 2, 21, 9);
-  g.fillStyle = '#c65b4e'; iell(g, p.x, p.y - 6, 21, 9);
-  g.fillStyle = '#f2ddb0'; iell(g, p.x, p.y - 5.5, 13.5, 5.5);
+  g.fillStyle = 'rgba(0,0,0,.22)'; iell(g, p.x, p.y + 1, 30, 12);
+  g.fillStyle = '#a84a3e'; iell(g, p.x, p.y - 2, 29, 12);
+  g.fillStyle = '#c65b4e'; iell(g, p.x, p.y - 8, 29, 12);
+  g.fillStyle = '#f2ddb0'; iell(g, p.x, p.y - 7.5, 18, 7.5);
 }
-function sofa(g) {
-  const h = 13, bh = 30;
-  const P = (x, y, z) => { const s = iso(x, y); return { x: s.x, y: s.y - z }; };
-  const bD = P(8, 3.3, bh), bC = P(10, 3.3, bh), bA = P(8, 3, bh), bB = P(10, 3, bh);
-  g.fillStyle = '#f09a70';
+function sofa(g, s) {
+  // диван: s.x — центр, занимает 3 тайла по x на тайле s.y
+  const P = (x, y, z) => { const q = iso(x, y); return { x: q.x, y: q.y - z }; };
+  const x0 = s.x - 1.7, x1 = s.x + 1.7, y = s.y, bh = 34, h = 16;
+  const bD = P(x0, y, bh), bC = P(x1, y, bh);
+  g.fillStyle = '#f09a70';                                     // передняя юбка
   g.beginPath(); g.moveTo(bD.x, bD.y); g.lineTo(bC.x, bC.y);
-  g.lineTo(P(10, 3.3, 0).x, P(10, 3.3, 0).y); g.lineTo(P(8, 3.3, 0).x, P(8, 3.3, 0).y); g.closePath(); g.fill();
-  g.fillStyle = '#f4a984';
-  g.beginPath(); g.moveTo(bA.x, bA.y); g.lineTo(bB.x, bB.y); g.lineTo(bC.x, bC.y); g.lineTo(bD.x, bD.y); g.closePath(); g.fill();
-  const tA = P(8, 3, h), tB = P(10, 3, h), tC = P(10, 4, h), tD = P(8, 4, h);
-  g.fillStyle = '#d96a4f';
+  g.lineTo(P(x1, y, 0).x, P(x1, y, 0).y); g.lineTo(P(x0, y, 0).x, P(x0, y, 0).y); g.closePath(); g.fill();
+  g.fillStyle = '#f4a984';                                     // верх сиденья
+  const tA = P(x0, y, bh), tB = P(x1, y, bh), tC = P(x1, y + .8, bh), tD = P(x0, y + .8, bh);
+  g.beginPath(); g.moveTo(tA.x, tA.y); g.lineTo(tB.x, tB.y); g.lineTo(tC.x, tC.y); g.lineTo(tD.x, tD.y); g.closePath(); g.fill();
+  g.fillStyle = '#d96a4f';                                     // спинка
   g.beginPath(); g.moveTo(tD.x, tD.y); g.lineTo(tC.x, tC.y);
-  g.lineTo(P(10, 4, 0).x, P(10, 4, 0).y); g.lineTo(P(8, 4, 0).x, P(8, 4, 0).y); g.closePath(); g.fill();
+  g.lineTo(P(x1, y + .8, 0).x, P(x1, y + .8, 0).y); g.lineTo(P(x0, y + .8, 0).x, P(x0, y + .8, 0).y); g.closePath(); g.fill();
   g.fillStyle = '#b34f3d';
   g.beginPath(); g.moveTo(tB.x, tB.y); g.lineTo(tC.x, tC.y);
-  g.lineTo(P(10, 4, 0).x, P(10, 4, 0).y); g.lineTo(P(10, 3, 0).x, P(10, 3, 0).y); g.closePath(); g.fill();
-  g.fillStyle = '#e8875f';
-  g.beginPath(); g.moveTo(tA.x, tA.y); g.lineTo(tB.x, tB.y); g.lineTo(tC.x, tC.y); g.lineTo(tD.x, tD.y); g.closePath(); g.fill();
-  g.strokeStyle = 'rgba(140,50,30,.35)'; g.lineWidth = 1.5;
-  for (const tx of [8.67, 9.33]) {
-    g.beginPath(); g.moveTo(P(tx, 3, h).x, P(tx, 3, h).y); g.lineTo(P(tx, 4, h).x, P(tx, 4, h).y); g.stroke();
-  }
-  for (const [ax0, ax1] of [[8, 8.28], [9.72, 10]]) {
-    const aA = P(ax0, 3, 22), aB = P(ax1, 3, 22), aC = P(ax1, 4, 22), aD = P(ax0, 4, 22);
-    g.fillStyle = '#e8875f';
+  g.lineTo(P(x1, y + .8, 0).x, P(x1, y + .8, 0).y); g.lineTo(P(x1, y, 0).x, P(x1, y, 0).y); g.closePath(); g.fill();
+  g.fillStyle = '#e8875f';                                     // подлокотники
+  for (const [ax0, ax1] of [[x0, x0 + .3], [x1 - .3, x1]]) {
+    const aA = P(ax0, y, h + 26), aB = P(ax1, y, h + 26), aC = P(ax1, y + .8, h + 26), aD = P(ax0, y + .8, h + 26);
     g.beginPath(); g.moveTo(aA.x, aA.y); g.lineTo(aB.x, aB.y); g.lineTo(aC.x, aC.y); g.lineTo(aD.x, aD.y); g.closePath(); g.fill();
     g.fillStyle = '#c25a41';
     g.beginPath(); g.moveTo(aD.x, aD.y); g.lineTo(aC.x, aC.y);
-    g.lineTo(P(ax1, 4, 0).x, P(ax1, 4, 0).y); g.lineTo(P(ax0, 4, 0).x, P(ax0, 4, 0).y); g.closePath(); g.fill();
+    g.lineTo(P(ax1, y + .8, 0).x, P(ax1, y + .8, 0).y); g.lineTo(P(ax0, y + .8, 0).x, P(ax0, y + .8, 0).y); g.closePath(); g.fill();
+    g.fillStyle = '#e8875f';
   }
-  const q = P(8.45, 3.35, h + 3);
-  g.fillStyle = '#ffd166'; rr(g, q.x - 9, q.y - 7, 18, 14, 5); g.fill();
+  const q = P(s.x, y + .4, bh + 5);                            // подушка
+  g.fillStyle = '#ffd166'; rr(g, q.x - 10, q.y - 8, 20, 16, 5); g.fill();
 }
 function scratch(g, s, state) {
   const p = iso(s.x, s.y);
@@ -75,21 +71,21 @@ function scratch(g, s, state) {
   g.rotate(Math.sin(state.time.t * 22) * state.world.postWob * .05);
   g.fillStyle = 'rgba(0,0,0,.22)'; iell(g, 0, 1, 15, 6);
   g.fillStyle = '#a87c4f'; iell(g, 0, -1, 14, 6);
-  g.fillStyle = '#caa06a'; rr(g, -5, -36, 10, 36, 3); g.fill();
+  g.fillStyle = '#caa06a'; rr(g, -6, -48, 12, 48, 3); g.fill();
   g.strokeStyle = '#a37c48'; g.lineWidth = 1.6;
-  for (let yy = -32; yy < -4; yy += 5) { g.beginPath(); g.moveTo(-5, yy); g.lineTo(5, yy + 2); g.stroke(); }
-  g.fillStyle = '#d9b06a'; iell(g, 0, -37, 8, 4);
+  for (let yy = -44; yy < -4; yy += 5) { g.beginPath(); g.moveTo(-6, yy); g.lineTo(6, yy + 2); g.stroke(); }
+  g.fillStyle = '#d9b06a'; iell(g, 0, -49, 9, 4);
   g.restore();
 }
 function lamp(g, s) {
   const p = iso(s.x, s.y);
   g.fillStyle = 'rgba(0,0,0,.2)'; iell(g, p.x, p.y, 9, 4);
   g.strokeStyle = '#5c4430'; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x, p.y - 40); g.stroke();
+  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x, p.y - 52); g.stroke();
   g.fillStyle = '#ffd98a';
-  g.beginPath(); g.moveTo(p.x - 11, p.y - 40); g.lineTo(p.x + 11, p.y - 40);
-  g.lineTo(p.x + 7, p.y - 52); g.lineTo(p.x - 7, p.y - 52); g.closePath(); g.fill();
-  g.fillStyle = '#e8b45e'; g.fillRect(p.x - 11, p.y - 40, 22, 2);
+  g.beginPath(); g.moveTo(p.x - 12, p.y - 52); g.lineTo(p.x + 12, p.y - 52);
+  g.lineTo(p.x + 8, p.y - 65); g.lineTo(p.x - 8, p.y - 65); g.closePath(); g.fill();
+  g.fillStyle = '#e8b45e'; g.fillRect(p.x - 12, p.y - 52, 24, 2);
 }
 function yarn(g, s, state) {
   const p = iso(s.x, s.y);
@@ -105,7 +101,8 @@ function yarn(g, s, state) {
   g.beginPath(); g.moveTo(p.x + 7, p.y - 3); g.quadraticCurveTo(p.x + 16, p.y + 2, p.x + 22, p.y - 2); g.stroke();
 }
 function litterBase(g, s) {
-  const ins = .16, x0 = 10 + ins, x1 = 11 - ins, y0 = 8 + ins, y1 = 9 - ins, z = 8;
+  const tx = Math.floor(s.x), ty = Math.floor(s.y);
+  const ins = .16, x0 = tx + ins, x1 = tx + 1 - ins, y0 = ty + ins, y1 = ty + 1 - ins, z = 12;
   const A = iso(x0, y0), B = iso(x1, y0), C = iso(x1, y1), D = iso(x0, y1);
   g.fillStyle = 'rgba(0,0,0,.2)'; iell(g, (C.x + A.x) / 2, C.y + 2, 26, 9);
   g.fillStyle = '#93b5a7';
@@ -114,13 +111,14 @@ function litterBase(g, s) {
   g.beginPath(); g.moveTo(D.x, D.y - z); g.lineTo(C.x, C.y - z); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fill();
   g.fillStyle = '#cfe3da';
   g.beginPath(); g.moveTo(A.x, A.y - z); g.lineTo(B.x, B.y - z); g.lineTo(C.x, C.y - z); g.lineTo(D.x, D.y - z); g.closePath(); g.fill();
-  const ins2 = .3, a2 = iso(10 + ins2, 8 + ins2), c2 = iso(11 - ins2, 9 - ins2);
+  const ins2 = .3, a2 = iso(tx + ins2, ty + ins2), c2 = iso(tx + 1 - ins2, ty + 1 - ins2);
   g.fillStyle = '#e8d8a8';
-  const b2 = iso(11 - ins2, 8 + ins2), d2 = iso(10 + ins2, 9 - ins2);
+  const b2 = iso(tx + 1 - ins2, ty + ins2), d2 = iso(tx + ins2, ty + 1 - ins2);
   g.beginPath(); g.moveTo(a2.x, a2.y - z); g.lineTo(b2.x, b2.y - z); g.lineTo(c2.x, c2.y - z); g.lineTo(d2.x, d2.y - z); g.closePath(); g.fill();
 }
-function litterFront(g) {
-  const ins = .13, x1 = 11 - ins, y1 = 9 - ins, x0 = 10 + ins, y0 = 8 + ins, z = 9;
+function litterFront(g, s) {
+  const tx = Math.floor(s.x), ty = Math.floor(s.y);
+  const ins = .13, x1 = tx + 1 - ins, y1 = ty + 1 - ins, x0 = tx + ins, y0 = ty + ins, z = 13;
   const B = iso(x1, y0), C = iso(x1, y1), D = iso(x0, y1);
   g.fillStyle = '#7fa596';
   g.beginPath(); g.moveTo(B.x, B.y - z); g.lineTo(C.x, C.y - z); g.lineTo(C.x, C.y + 1); g.lineTo(B.x, B.y + 1); g.closePath(); g.fill();
@@ -130,14 +128,14 @@ function litterFront(g) {
 
 export function collectFurnitureDrawables(g, state) {
   return [
-    { d: 9,    f: () => bowlFood(g, pos('food'), state) },
-    { d: 10,   f: () => bowlWater(g, pos('water'), state) },
-    { d: 14,   f: () => bed(g, pos('bed')) },
-    { d: 13,   f: () => sofa(g) },
-    { d: 9,    f: () => scratch(g, pos('scratch'), state) },
-    { d: 16,   f: () => lamp(g, pos('lamp')) },
-    { d: 13.5, f: () => yarn(g, pos('yarn'), state) },
-    { d: 18.4, f: () => litterBase(g, pos('litter')) },
-    { d: 19.4, f: () => litterFront(g) },
+    { d: pos('food').x + pos('food').y,     f: () => bowlFood(g, pos('food'), state) },
+    { d: pos('water').x + pos('water').y,   f: () => bowlWater(g, pos('water'), state) },
+    { d: pos('bed').x + pos('bed').y,       f: () => bed(g, pos('bed')) },
+    { d: pos('sofa').x + pos('sofa').y,     f: () => sofa(g, pos('sofa')) },
+    { d: pos('scratch').x + pos('scratch').y, f: () => scratch(g, pos('scratch'), state) },
+    { d: pos('lamp').x + pos('lamp').y,     f: () => lamp(g, pos('lamp')) },
+    { d: pos('yarn').x + pos('yarn').y,     f: () => yarn(g, pos('yarn'), state) },
+    { d: pos('litter').x + pos('litter').y,   f: () => litterBase(g, pos('litter')) },
+    { d: pos('litter').x + pos('litter').y + 1, f: () => litterFront(g, pos('litter')) },
   ];
 }

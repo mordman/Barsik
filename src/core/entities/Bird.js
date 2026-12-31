@@ -9,19 +9,19 @@ export class Bird {
 
     if (b.flying > 0) {
       b.flying += dt;
-      if (b.flying > 1.7) { b.flying = 0; b.x = 9 + Math.random() * 5; b.tx = b.x; }
+      if (b.flying > 1.7) { b.flying = 0; b.x = 27 + Math.random() * 6; b.tx = b.x; }
       return;
     }
     b.hopT = (b.hopT ?? 4) - dt;
     if (b.hopT <= 0) {
-      b.tx = Math.max(9, Math.min(14, b.x + (Math.random() * 4 - 2)));
+      b.tx = Math.max(27, Math.min(33, b.x + (Math.random() * 4 - 2)));
       b.hopT = 3 + Math.random() * 4;
     }
     b.x += (b.tx - b.x) * dt * 1.5;
 /*
     // кот подошёл вплотную — птичка вспархивает
     const c = this.state.cat;
-    if (c.state !== 'stalk' && Math.hypot(c.x - b.x, c.y - 12.8) < .95) {
+    if (c.state !== 'stalk' && Math.hypot(c.x - b.x, c.y - b.y) < .95) {
       b.flying = .01;
       this.state.needs.fun = Math.min(100, this.state.needs.fun + 6);
       this.bus.emit('toast', { msg: 'Птичка вспорхнула! 🕊️' });
@@ -33,7 +33,7 @@ export class Bird {
       b.flying = .01; this.bus.emit('bird:fly');
     }
     // подошёл вплотную — вспорхнула
-    else if (c.state !== 'stalk' && Math.hypot(c.x - b.x, c.y - 12.8) < .95) {
+    else if (c.state !== 'stalk' && Math.hypot(c.x - b.x, c.y - b.y) < .95) {
       b.flying = .01; this.bus.emit('bird:fly');
       this.state.needs.fun = Math.min(100, this.state.needs.fun + 6);
       this.bus.emit('toast', { msg: 'Птичка вспорхнула! 🕊️' });

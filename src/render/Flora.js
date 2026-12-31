@@ -30,10 +30,13 @@ function drawFlower(g, f, t) {
   g.restore();
 }
 
-export function collectFloraDrawables(g, state) {
+export function collectFloraDrawables(g, state, vis) {
   const t = state.time.t;
   const D = [];
-  for (const [x, y] of TREES) D.push({ d: x + y + .5, f: () => drawTree(g, x, y, t) });
-  for (const f of FLOWERS) D.push({ d: f.x + f.y + .3, f: () => drawFlower(g, f, t) });
+  const inVis = (x, y) => x >= vis.x0 - 1 && x <= vis.x1 + 1 && y >= vis.y0 - 1 && y <= vis.y1 + 1;
+  for (const [x, y] of TREES) if (inVis(x, y))
+    D.push({ d: x + y + .5, f: () => drawTree(g, x, y, t) });
+  for (const f of FLOWERS) if (inVis(Math.floor(f.x), Math.floor(f.y)))
+    D.push({ d: f.x + f.y + .3, f: () => drawFlower(g, f, t) });
   return D;
 }
